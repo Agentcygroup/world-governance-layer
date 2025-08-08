@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: world-governance-layer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: world-governance-layer
+  template:
+    metadata:
+      labels:
+        app: world-governance-layer
+    spec:
+      containers:
+      - name: world-governance-layer
+        image: Agentcygroup/world-governance-layer:latest
+        ports:
+        - containerPort: 8000
